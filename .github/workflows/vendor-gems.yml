@@ -128,6 +128,7 @@ jobs:
         with:
           app-id: ${{ vars.BREW_COMMIT_APP_ID }}
           private-key: ${{ secrets.BREW_COMMIT_APP_KEY }}
+          permission-contents: write
 
       - name: Push to pull request
         if: github.event_name == 'workflow_dispatch'
@@ -147,7 +148,7 @@ jobs:
           then
             {
               echo "::error::Vendored gems, license metadata and/or RBI files are out of date."
-              echo "Run 'brew vendor-gems && brew typecheck --update' (or 'brew update-portable-ruby' for portable-ruby bumps) and commit the changes."
+              echo "Run 'brew vendor-gems && brew typecheck --update' (or trigger the 'Bump portable-ruby' workflow for portable-ruby bumps) and commit the changes."
               echo "RubyGems licence metadata is refreshed by this workflow."
               echo
               echo "${status}"
